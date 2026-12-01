@@ -25,3 +25,14 @@ def log_activity(
     db.commit()
 
     return activity
+
+
+def record_activity(db: Session, action: str, description: str,
+                    project_id: int = None, task_id: int = None,
+                    user_id: int = 0, user_name: str = "Workspace"):
+    """Best-effort audit trail. Never lets a logging problem break the main request."""
+    try:
+        return log_activity(db, user_id, user_name, action, description, project_id, task_id)
+    except Exception:
+        db.rollback()
+        return None

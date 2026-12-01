@@ -16,7 +16,7 @@ def get_project_tasks(db, project_id):
             "title": task.title,
             "status": task.status,
             "priority": task.priority,
-            "assignee": task.assignee_name,
+            "assignee": task.assignee.full_name if task.assignee else None,
             "due_date": str(task.due_date) if task.due_date else None
         }
         for task in tasks

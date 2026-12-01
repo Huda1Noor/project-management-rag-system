@@ -64,7 +64,7 @@ def index_tasks(db):
             task_id=task.id,
             metadata={
                 "task_title": task.title,
-                "assignee_name": task.assignee_name,
+                "assignee_name": task.assignee.full_name if task.assignee else None,
                 "priority": task.priority,
                 "status": task.status
             },

@@ -43,7 +43,7 @@ def sync_record(db, record_type, record_id):
             f"Description: {record.description or 'No description'}. "
             f"Priority: {record.priority}. "
             f"Status: {record.status}. "
-            f"Assignee: {record.assignee_name or 'Unassigned'}."
+            f"Assignee: {record.assignee.full_name if record.assignee else 'Unassigned'}."
         )
 
         project_id = record.project_id
@@ -51,7 +51,7 @@ def sync_record(db, record_type, record_id):
 
         metadata = {
             "task_title": record.title,
-            "assignee_name": record.assignee_name,
+            "assignee_name": record.assignee.full_name if record.assignee else None,
             "priority": record.priority,
             "status": record.status
         }

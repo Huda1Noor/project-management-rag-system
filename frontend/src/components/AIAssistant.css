@@ -1,0 +1,28 @@
+.ai-wrap{max-width:860px;display:flex;flex-direction:column;gap:14px}
+.ai-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ai-toolbar label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#6b7c90;letter-spacing:.5px}
+.ai-toolbar select{border:1px solid #e6eaf0;border-radius:7px;padding:9px;background:#fff;min-width:240px;font:500 13px 'DM Sans',sans-serif;color:#202b3c}
+.ai-chat{min-height:380px;max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.ai-welcome{margin:auto;text-align:center;padding:24px 8px}
+.ai-welcome-icon{width:46px;height:46px;border-radius:50%;background:#e8f6fb;color:#005a9c;display:grid;place-items:center;margin:0 auto 12px}
+.ai-welcome h2{margin:0 0 6px;color:#1b365d}
+.ai-welcome p{margin:0 0 18px;color:#6b7c90;font-size:13px}
+.ai-suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ai-suggestions button{border:1px solid #d6e4ee;background:#f4fafd;color:#1b365d;border-radius:20px;padding:8px 14px;font:500 12px 'DM Sans',sans-serif;cursor:pointer}
+.ai-suggestions button:hover:not(:disabled){background:#e3f3fa}
+.ai-suggestions button:disabled{opacity:.5;cursor:not-allowed}
+.ai-message{max-width:82%;display:flex;flex-direction:column;gap:6px}
+.ai-message.user{align-self:flex-end;align-items:flex-end}
+.ai-label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#8292a5}
+.ai-content{padding:11px 14px;border-radius:12px;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word;background:#f1f4f8;color:#202b3c}
+.ai-message.user .ai-content{background:#1b365d;color:#fff}
+.ai-message.error .ai-content{background:#fdecec;color:#a32626}
+.ai-thinking{color:#6b7c90;font-style:italic}
+.ai-sources{background:#f7fafc;border:1px solid #e6eef4;border-radius:10px;padding:10px 12px;font-size:11px;color:#46566b;display:flex;flex-direction:column;gap:5px;max-width:100%}
+.ai-source span{display:inline-block;background:#dff1f8;color:#005a9c;border-radius:5px;padding:1px 6px;margin-right:6px;font-weight:700}
+.ai-input{display:flex;gap:10px}
+.ai-input input{flex:1;border:1px solid #e6eaf0;border-radius:9px;padding:12px 14px;font:13px 'DM Sans',sans-serif;background:#fff}
+.ai-input input:focus{outline:2px solid #60c1e5;border-color:transparent}
+.ai-input .primary{font-size:12px}
+.ai-input .primary:disabled{opacity:.5;cursor:not-allowed}
+.ai-note{margin:0;text-align:center;font-size:11px;color:#9aa8b8}

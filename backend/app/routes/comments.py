@@ -6,6 +6,7 @@ from app.database import get_db
 from app.models.comment import Comment
 from app.models.project import Task
 from app.schemas.comment import CommentCreate, CommentResponse
+from app.services.activity_service import record_activity
 
 router = APIRouter(prefix="/tasks", tags=["Comments"])
 
@@ -31,6 +32,7 @@ def add_comment(
     db.add(comment)
     db.commit()
     db.refresh(comment)
+    record_activity(db, "comment_added", f"Commented on task '{task.title}'", task.project_id, task.id, data.user_id, data.user_name)
 
     return comment
 
@@ -62,7 +64,10 @@ def delete_comment(
     if not comment:
         raise HTTPException(status_code=404, detail="Comment not found")
 
+    task = db.get(Task, comment.task_id)
     db.delete(comment)
     db.commit()
+    if task:
+        record_activity(db, "comment_deleted", f"A comment by {comment.user_name} was removed from task '{task.title}'", task.project_id, task.id, comment.user_id, comment.user_name)
 
     return {"message": "Comment deleted successfully"}

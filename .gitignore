@@ -5,5 +5,16 @@
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Databases
+*.db
+*.sqlite3
+
+# Frontend
+node_modules/
+dist/
